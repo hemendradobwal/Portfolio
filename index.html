@@ -1,0 +1,2306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hemendra Dobwal | CSE Portfolio</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#020308;
+    color:#fff;
+    font-family:Arial,Helvetica,sans-serif;
+    overflow-x:hidden;
+    cursor:none;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+    linear-gradient(rgba(0,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,255,255,.035) 1px,transparent 1px);
+    background-size:55px 55px;
+    animation:gridMove 15s linear infinite;
+    pointer-events:none;
+    z-index:-3;
+}
+
+@keyframes gridMove{
+    from{transform:translateY(0)}
+    to{transform:translateY(55px)}
+}
+
+#particles{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:-2;
+}
+
+.cursor{
+    width:12px;
+    height:12px;
+    position:fixed;
+    border:2px solid #00f7ff;
+    border-radius:50%;
+    pointer-events:none;
+    z-index:99999;
+    transform:translate(-50%,-50%);
+    box-shadow:0 0 12px #00f7ff;
+}
+
+.cursorFollower{
+    width:35px;
+    height:35px;
+    position:fixed;
+    border:1px solid #9b5cff;
+    border-radius:50%;
+    pointer-events:none;
+    z-index:99998;
+    transform:translate(-50%,-50%);
+    transition:.08s;
+}
+
+.loader{
+    position:fixed;
+    inset:0;
+    background:#020308;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:100000;
+    transition:1s;
+}
+
+.loader.hide{
+    opacity:0;
+    pointer-events:none;
+}
+
+.loaderLogo{
+    font-size:60px;
+    font-weight:900;
+    color:#00f7ff;
+    text-shadow:0 0 20px #00f7ff;
+    animation:pulse 1s infinite alternate;
+}
+
+.loaderText{
+    margin-top:15px;
+    letter-spacing:5px;
+    color:#9b5cff;
+}
+
+.loaderBar{
+    width:250px;
+    height:3px;
+    background:#17202c;
+    margin-top:25px;
+    overflow:hidden;
+}
+
+.loaderBar span{
+    display:block;
+    height:100%;
+    width:0;
+    background:#00f7ff;
+    box-shadow:0 0 15px #00f7ff;
+    animation:load 2.3s forwards;
+}
+
+@keyframes load{
+    to{width:100%}
+}
+
+@keyframes pulse{
+    from{transform:scale(1)}
+    to{transform:scale(1.08)}
+}
+
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:75px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 7%;
+    background:rgba(2,3,8,.72);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid rgba(0,247,255,.12);
+    z-index:5000;
+}
+
+.logo{
+    font-size:23px;
+    font-weight:900;
+    color:#00f7ff;
+    letter-spacing:2px;
+    text-shadow:0 0 12px #00f7ff;
+}
+
+.logo span{
+    color:#9b5cff;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:28px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#b8c6d9;
+    font-size:13px;
+    letter-spacing:1px;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#00f7ff;
+    text-shadow:0 0 10px #00f7ff;
+}
+
+.menu{
+    display:none;
+    font-size:28px;
+    color:#00f7ff;
+}
+
+section{
+    padding:110px 8%;
+    position:relative;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:70px;
+    padding-top:120px;
+}
+
+.heroContent{
+    flex:1;
+}
+
+.tag{
+    color:#00f7ff;
+    font-size:13px;
+    letter-spacing:4px;
+    margin-bottom:18px;
+}
+
+.hero h1{
+    font-size:clamp(50px,8vw,100px);
+    line-height:.9;
+    font-weight:900;
+}
+
+.hero h1 span{
+    color:#00f7ff;
+    text-shadow:0 0 25px #00f7ff;
+}
+
+.hero h2{
+    margin-top:25px;
+    font-size:25px;
+    color:#9b5cff;
+    min-height:35px;
+}
+
+.hero p{
+    margin-top:20px;
+    max-width:650px;
+    color:#93a3b8;
+    line-height:1.8;
+}
+
+.buttons{
+    display:flex;
+    gap:15px;
+    margin-top:30px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:13px 22px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:bold;
+    font-size:13px;
+    transition:.3s;
+}
+
+.btnPrimary{
+    background:#00e5ff;
+    color:#001014;
+    box-shadow:0 0 20px #00e5ff55;
+}
+
+.btnSecondary{
+    border:1px solid #00f7ff;
+    color:#00f7ff;
+}
+
+.btn:hover{
+    transform:translateY(-4px);
+    box-shadow:0 0 25px #00f7ff66;
+}
+
+.profile{
+    width:340px;
+    height:430px;
+    position:relative;
+    transform-style:preserve-3d;
+}
+
+.profileCard{
+    width:100%;
+    height:100%;
+    border:1px solid #00f7ff55;
+    border-radius:25px;
+    background:linear-gradient(145deg,#08131fdd,#0b0719dd);
+    backdrop-filter:blur(15px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    box-shadow:
+    0 0 30px #00f7ff18,
+    inset 0 0 40px #9b5cff0d;
+    transform-style:preserve-3d;
+}
+
+.avatar{
+    width:190px;
+    height:190px;
+    border-radius:50%;
+    border:3px solid #00f7ff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:80px;
+    background:
+    radial-gradient(circle,#102d39,#06080e);
+    box-shadow:
+    0 0 20px #00f7ff,
+    0 0 70px #9b5cff55;
+    transform:translateZ(50px);
+}
+
+.profileName{
+    margin-top:30px;
+    font-size:22px;
+    font-weight:bold;
+    transform:translateZ(40px);
+}
+
+.profileRole{
+    color:#00f7ff;
+    margin-top:8px;
+    font-size:12px;
+    letter-spacing:2px;
+    transform:translateZ(35px);
+}
+
+.float{
+    position:absolute;
+    border:1px solid #00f7ff44;
+    background:#07111bdd;
+    backdrop-filter:blur(10px);
+    padding:10px 15px;
+    border-radius:10px;
+    color:#00f7ff;
+    font-size:11px;
+    box-shadow:0 0 20px #00f7ff15;
+    animation:float 4s ease-in-out infinite;
+}
+
+.f1{
+    top:20px;
+    left:-45px;
+}
+
+.f2{
+    right:-40px;
+    top:150px;
+    animation-delay:1s;
+}
+
+.f3{
+    bottom:40px;
+    left:-30px;
+    animation-delay:2s;
+}
+
+@keyframes float{
+    50%{transform:translateY(-15px)}
+}
+
+.sectionTitle{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.sectionTitle small{
+    color:#00f7ff;
+    letter-spacing:4px;
+}
+
+.sectionTitle h2{
+    font-size:45px;
+    margin-top:12px;
+}
+
+.sectionTitle h2 span{
+    color:#00f7ff;
+}
+
+.aboutGrid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.glass{
+    border:1px solid rgba(0,247,255,.16);
+    background:linear-gradient(135deg,#07101acc,#10091dcc);
+    backdrop-filter:blur(15px);
+    border-radius:20px;
+    padding:30px;
+    transition:.35s;
+    transform-style:preserve-3d;
+}
+
+.glass:hover{
+    border-color:#00f7ff66;
+    box-shadow:0 15px 40px #00f7ff10;
+}
+
+.glass h3{
+    color:#00f7ff;
+    margin-bottom:15px;
+}
+
+.glass p{
+    color:#93a3b8;
+    line-height:1.8;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin-top:20px;
+}
+
+.stat{
+    text-align:center;
+    padding:20px;
+    border:1px solid #ffffff0d;
+    border-radius:15px;
+    background:#ffffff04;
+}
+
+.stat strong{
+    display:block;
+    font-size:30px;
+    color:#00f7ff;
+}
+
+.stat span{
+    color:#718096;
+    font-size:11px;
+}
+
+.skillsGrid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.skill{
+    padding:22px;
+    border:1px solid #ffffff10;
+    border-radius:15px;
+    background:#ffffff04;
+}
+
+.skillTop{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:12px;
+}
+
+.skillTop span:first-child{
+    color:#fff;
+}
+
+.skillTop span:last-child{
+    color:#00f7ff;
+}
+
+.bar{
+    height:7px;
+    border-radius:20px;
+    background:#101722;
+    overflow:hidden;
+}
+
+.bar span{
+    display:block;
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,#00f7ff,#9b5cff);
+    box-shadow:0 0 12px #00f7ff;
+    transition:2s;
+}
+
+.education{
+    display:grid;
+    gap:20px;
+}
+
+.eduCard{
+    display:grid;
+    grid-template-columns:100px 1fr;
+    gap:25px;
+    align-items:center;
+}
+
+.eduYear{
+    color:#00f7ff;
+    font-weight:bold;
+    font-size:14px;
+}
+
+.eduCard h3{
+    margin-bottom:8px;
+}
+
+.eduCard p{
+    color:#8290a3;
+    line-height:1.6;
+}
+
+.projects{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.project{
+    overflow:hidden;
+    padding:0;
+}
+
+.projectVisual{
+    height:170px;
+    background:
+    radial-gradient(circle at 20% 20%,#00f7ff33,transparent 35%),
+    radial-gradient(circle at 80% 80%,#9b5cff33,transparent 35%),
+    #070b13;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:60px;
+    border-bottom:1px solid #ffffff10;
+}
+
+.projectBody{
+    padding:23px;
+}
+
+.projectBody h3{
+    margin-bottom:10px;
+}
+
+.projectBody p{
+    color:#8390a2;
+    line-height:1.6;
+    font-size:13px;
+}
+
+.projectTags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+    margin:15px 0;
+}
+
+.projectTags span{
+    padding:5px 8px;
+    font-size:9px;
+    color:#00f7ff;
+    border:1px solid #00f7ff30;
+    border-radius:20px;
+}
+
+.projectLinks{
+    display:flex;
+    gap:10px;
+}
+
+.projectLinks a{
+    text-decoration:none;
+    color:#fff;
+    border:1px solid #ffffff18;
+    padding:8px 12px;
+    border-radius:7px;
+    font-size:10px;
+}
+
+.projectLinks a:hover{
+    border-color:#00f7ff;
+    color:#00f7ff;
+}
+
+.achievements{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.achievement{
+    text-align:center;
+}
+
+.achievementIcon{
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+.achievement h3{
+    color:#fff;
+    margin-bottom:8px;
+}
+
+.achievement p{
+    color:#78879a;
+    font-size:13px;
+    line-height:1.6;
+}
+
+.contactBox{
+    max-width:800px;
+    margin:auto;
+    text-align:center;
+}
+
+.socials{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-top:30px;
+}
+
+.social{
+    text-decoration:none;
+    color:#fff;
+    border:1px solid #ffffff15;
+    padding:12px 18px;
+    border-radius:10px;
+    background:#ffffff04;
+    transition:.3s;
+}
+
+.social:hover{
+    border-color:#00f7ff;
+    color:#00f7ff;
+    transform:translateY(-4px);
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    color:#566274;
+    border-top:1px solid #ffffff0c;
+    font-size:12px;
+}
+
+#aiLauncher{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    width:68px;
+    height:68px;
+    border-radius:50%;
+    border:1px solid #00f7ff;
+    background:linear-gradient(135deg,#06121c,#15102a);
+    color:#00f7ff;
+    font-size:28px;
+    cursor:pointer;
+    z-index:9999;
+    box-shadow:0 0 20px #00f7ff,0 0 60px #9b5cff55;
+    transition:.3s;
+}
+
+#aiLauncher:hover{
+    transform:scale(1.12) rotate(5deg);
+}
+
+#aiPanel{
+    position:fixed;
+    right:25px;
+    bottom:105px;
+    width:380px;
+    height:570px;
+    background:rgba(4,8,16,.97);
+    border:1px solid #00f7ff;
+    border-radius:22px;
+    z-index:9998;
+    display:none;
+    flex-direction:column;
+    overflow:hidden;
+    box-shadow:0 0 30px #00f7ff33,0 0 90px #9b5cff22;
+    backdrop-filter:blur(20px);
+}
+
+#aiPanel.active{
+    display:flex;
+    animation:aiOpen .3s ease;
+}
+
+@keyframes aiOpen{
+    from{
+        opacity:0;
+        transform:translateY(30px) scale(.95);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+.aiHeader{
+    padding:17px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:1px solid #ffffff12;
+    background:linear-gradient(90deg,#00f7ff12,#9b5cff12);
+}
+
+.aiTitle{
+    color:#fff;
+    font-weight:900;
+    letter-spacing:2px;
+}
+
+.aiOnline{
+    font-size:9px;
+    color:#00ff9d;
+    margin-left:8px;
+}
+
+.aiClose{
+    background:none;
+    border:0;
+    color:#aaa;
+    font-size:25px;
+    cursor:pointer;
+}
+
+#aiMessages{
+    flex:1;
+    padding:18px;
+    overflow-y:auto;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.aiMsg{
+    max-width:86%;
+    padding:12px 14px;
+    border-radius:15px;
+    line-height:1.5;
+    font-size:13px;
+    white-space:pre-wrap;
+}
+
+.aiBot{
+    align-self:flex-start;
+    background:#0d1624;
+    border:1px solid #00f7ff20;
+    color:#dcecff;
+}
+
+.aiUser{
+    align-self:flex-end;
+    background:linear-gradient(135deg,#006b73,#5633a7);
+    color:#fff;
+}
+
+.aiTyping{
+    color:#00f7ff;
+    font-size:12px;
+}
+
+.aiQuick{
+    display:flex;
+    gap:7px;
+    padding:8px 12px;
+    overflow-x:auto;
+}
+
+.aiQuick button{
+    flex-shrink:0;
+    border:1px solid #00f7ff30;
+    background:#08121e;
+    color:#9cefff;
+    border-radius:20px;
+    padding:7px 11px;
+    cursor:pointer;
+    font-size:10px;
+}
+
+.aiInputArea{
+    padding:12px;
+    border-top:1px solid #ffffff12;
+}
+
+.aiInputBox{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    background:#080e18;
+    border:1px solid #ffffff18;
+    border-radius:15px;
+    padding:7px;
+}
+
+#aiInput{
+    flex:1;
+    resize:none;
+    border:0;
+    outline:0;
+    background:transparent;
+    color:#fff;
+    font-family:inherit;
+    font-size:13px;
+    min-height:40px;
+    max-height:100px;
+    padding:8px;
+}
+
+.aiAction{
+    width:40px;
+    height:40px;
+    border-radius:12px;
+    border:1px solid #ffffff15;
+    background:#101a28;
+    color:#fff;
+    cursor:pointer;
+}
+
+#aiSend{
+    background:#00e5ff;
+    color:#001014;
+    font-weight:bold;
+}
+
+.aiWarning{
+    font-size:9px;
+    color:#596779;
+    text-align:center;
+    margin-top:7px;
+}
+
+.clickParticle{
+    position:fixed;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#00f7ff;
+    pointer-events:none;
+    z-index:99997;
+    animation:explode .7s forwards;
+}
+
+@keyframes explode{
+    to{
+        transform:translate(var(--x),var(--y));
+        opacity:0;
+    }
+}
+
+@media(max-width:950px){
+
+    nav ul{
+        position:absolute;
+        top:75px;
+        right:0;
+        width:100%;
+        padding:25px;
+        background:#03060cfa;
+        flex-direction:column;
+        align-items:center;
+        display:none;
+    }
+
+    nav ul.open{
+        display:flex;
+    }
+
+    .menu{
+        display:block;
+    }
+
+    .hero{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .buttons{
+        justify-content:center;
+    }
+
+    .profile{
+        width:290px;
+        height:370px;
+    }
+
+    .aboutGrid,
+    .projects,
+    .achievements{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:650px){
+
+    section{
+        padding:90px 5%;
+    }
+
+    .hero h1{
+        font-size:55px;
+    }
+
+    .hero h2{
+        font-size:20px;
+    }
+
+    .skillsGrid{
+        grid-template-columns:1fr;
+    }
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+    .eduCard{
+        grid-template-columns:1fr;
+        gap:10px;
+    }
+
+    #aiPanel{
+        right:10px;
+        bottom:95px;
+        width:calc(100vw - 20px);
+        height:70vh;
+    }
+
+    #aiLauncher{
+        right:15px;
+        bottom:15px;
+    }
+
+    .cursor,
+    .cursorFollower{
+        display:none;
+    }
+
+    body{
+        cursor:auto;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="loader" id="loader">
+    <div class="loaderLogo">HD</div>
+    <div class="loaderText">INITIALIZING PORTFOLIO</div>
+    <div class="loaderBar"><span></span></div>
+</div>
+
+<canvas id="particles"></canvas>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursorFollower" id="cursorFollower"></div>
+
+<nav>
+
+    <div class="logo">
+        HD<span>.</span>
+    </div>
+
+    <div class="menu" id="menu">☰</div>
+
+    <ul id="navLinks">
+        <li><a href="#home">HOME</a></li>
+        <li><a href="#about">ABOUT</a></li>
+        <li><a href="#skills">SKILLS</a></li>
+        <li><a href="#education">EDUCATION</a></li>
+        <li><a href="#projects">PROJECTS</a></li>
+        <li><a href="#achievements">ACHIEVEMENTS</a></li>
+        <li><a href="#contact">CONTACT</a></li>
+    </ul>
+
+</nav>
+
+
+<section class="hero" id="home">
+
+    <div class="heroContent">
+
+        <div class="tag">
+            B.TECH CSE • IIIT SONEPAT
+        </div>
+
+        <h1>
+            HEMENDRA<br>
+            <span>DOBWAL</span>
+        </h1>
+
+        <h2>
+            <span id="typing"></span>
+        </h2>
+
+        <p>
+            First-year Computer Science student exploring programming,
+            web development, artificial intelligence and futuristic
+            digital experiences.
+        </p>
+
+        <div class="buttons">
+
+            <a href="#projects" class="btn btnPrimary">
+                EXPLORE PROJECTS
+            </a>
+
+            <a href="resume.pdf" download class="btn btnSecondary">
+                DOWNLOAD RESUME
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="profile" id="profile">
+
+        <div class="float f1">C / C++</div>
+        <div class="float f2">AI READY</div>
+        <div class="float f3">WEB DEV</div>
+
+        <div class="profileCard">
+
+            <div class="avatar">
+                👨‍💻
+            </div>
+
+            <div class="profileName">
+                HEMENDRA
+            </div>
+
+            <div class="profileRole">
+                CSE STUDENT
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="about">
+
+    <div class="sectionTitle">
+        <small>01 // IDENTITY</small>
+        <h2>ABOUT <span>ME</span></h2>
+    </div>
+
+    <div class="aboutGrid">
+
+        <div class="glass tilt">
+
+            <h3>WHO AM I?</h3>
+
+            <p>
+                I'm Hemendra Dobwal, a first-year B.Tech Computer
+                Science student at IIIT Sonepat. I'm currently
+                building my foundation in programming, mathematics,
+                electronics and modern web technologies.
+            </p>
+
+            <p style="margin-top:15px">
+                My goal is to turn ideas into useful digital products
+                while continuously improving my coding and problem
+                solving skills.
+            </p>
+
+        </div>
+
+
+        <div class="glass tilt">
+
+            <h3>MY CURRENT MISSION</h3>
+
+            <p>
+                Learn. Build. Break. Fix. Repeat.
+                I'm interested in software development, AI,
+                cybersecurity, web technologies and creative
+                interfaces.
+            </p>
+
+            <div class="stats">
+
+                <div class="stat">
+                    <strong>01</strong>
+                    <span>YEAR</span>
+                </div>
+
+                <div class="stat">
+                    <strong>05+</strong>
+                    <span>TECH STACK</span>
+                </div>
+
+                <div class="stat">
+                    <strong>∞</strong>
+                    <span>CURIOSITY</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="skills">
+
+    <div class="sectionTitle">
+        <small>02 // SYSTEM CAPABILITIES</small>
+        <h2>MY <span>SKILLS</span></h2>
+    </div>
+
+    <div class="skillsGrid">
+
+        <div class="skill glass">
+            <div class="skillTop">
+                <span>C Programming</span>
+                <span>80%</span>
+            </div>
+            <div class="bar">
+                <span data-width="80%"></span>
+            </div>
+        </div>
+
+        <div class="skill glass">
+            <div class="skillTop">
+                <span>C++</span>
+                <span>65%</span>
+            </div>
+            <div class="bar">
+                <span data-width="65%"></span>
+            </div>
+        </div>
+
+        <div class="skill glass">
+            <div class="skillTop">
+                <span>HTML</span>
+                <span>90%</span>
+            </div>
+            <div class="bar">
+                <span data-width="90%"></span>
+            </div>
+        </div>
+
+        <div class="skill glass">
+            <div class="skillTop">
+                <span>CSS</span>
+                <span>82%</span>
+            </div>
+            <div class="bar">
+                <span data-width="82%"></span>
+            </div>
+        </div>
+
+        <div class="skill glass">
+            <div class="skillTop">
+                <span>JavaScript</span>
+                <span>65%</span>
+            </div>
+            <div class="bar">
+                <span data-width="65%"></span>
+            </div>
+        </div>
+
+        <div class="skill glass">
+            <div class="skillTop">
+                <span>Problem Solving</span>
+                <span>75%</span>
+            </div>
+            <div class="bar">
+                <span data-width="75%"></span>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="education">
+
+    <div class="sectionTitle">
+        <small>03 // ACADEMIC DATABASE</small>
+        <h2>MY <span>EDUCATION</span></h2>
+    </div>
+
+    <div class="education">
+
+        <div class="eduCard glass tilt">
+
+            <div class="eduYear">
+                2025 — NOW
+            </div>
+
+            <div>
+                <h3>B.Tech — Computer Science & Engineering</h3>
+
+                <p>
+                    Indian Institute of Information Technology,
+                    Sonepat. Currently exploring programming,
+                    engineering fundamentals, mathematics and
+                    modern web designing.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="eduCard glass tilt">
+
+            <div class="eduYear">
+                2023 — 2025
+            </div>
+
+            <div>
+                <h3>Senior Secondary Education</h3>
+
+                <p>
+                    Focused on mathematics, physics, computer
+                    science and logical problem solving.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="projects">
+
+    <div class="sectionTitle">
+        <small>04 // DEPLOYED SYSTEMS</small>
+        <h2>MY <span>PROJECTS</span></h2>
+    </div>
+
+    <div class="projects">
+
+        <div class="project glass tilt">
+
+            <div class="projectVisual">
+                🌐
+            </div>
+
+            <div class="projectBody">
+
+                <h3>Futuristic Portfolio</h3>
+
+                <p>
+                    A responsive cyberpunk portfolio website
+                    featuring animations, glassmorphism and
+                    interactive UI.
+                </p>
+
+                <div class="projectTags">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JS</span>
+                </div>
+
+                <div class="projectLinks">
+                    <a href="#" target="_blank">LIVE DEMO</a>
+                    <a href="#" target="_blank">GITHUB</a>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="project glass tilt">
+
+            <div class="projectVisual">
+                🤖
+            </div>
+
+            <div class="projectBody">
+
+                <h3>NOVA AI Assistant</h3>
+
+                <p>
+                    An AI assistant integrated into a portfolio
+                    with chat, voice input and speech output.
+                </p>
+
+                <div class="projectTags">
+                    <span>AI</span>
+                    <span>API</span>
+                    <span>JS</span>
+                </div>
+
+                <div class="projectLinks">
+                    <a href="#" target="_blank">LIVE DEMO</a>
+                    <a href="#" target="_blank">GITHUB</a>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="project glass tilt">
+
+            <div class="projectVisual">
+                💻
+            </div>
+
+            <div class="projectBody">
+
+                <h3>C Programming Lab</h3>
+
+                <p>
+                    Collection of beginner-friendly C programs
+                    covering loops, arrays, functions, pointers
+                    and basic algorithms.
+                </p>
+
+                <div class="projectTags">
+                    <span>C</span>
+                    <span>DSA</span>
+                    <span>LOGIC</span>
+                </div>
+
+                <div class="projectLinks">
+                    <a href="#" target="_blank">VIEW</a>
+                    <a href="#" target="_blank">GITHUB</a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="achievements">
+
+    <div class="sectionTitle">
+        <small>05 // ACHIEVEMENT LOG</small>
+        <h2>MY <span>ACHIEVEMENTS</span></h2>
+    </div>
+
+    <div class="achievements">
+
+        <div class="achievement glass tilt">
+
+            <div class="achievementIcon">
+                🏆
+            </div>
+
+            <h3>First Year Journey</h3>
+
+            <p>
+                Building a strong foundation in computer science
+                and engineering.
+            </p>
+
+        </div>
+
+
+        <div class="achievement glass tilt">
+
+            <div class="achievementIcon">
+                💻
+            </div>
+
+            <h3>Projects</h3>
+
+            <p>
+                Started building real-world web and programming
+                projects while learning.
+            </p>
+
+        </div>
+
+
+        <div class="achievement glass tilt">
+
+            <div class="achievementIcon">
+                🚀
+            </div>
+
+            <h3>Continuous Learning</h3>
+
+            <p>
+                Exploring AI, programming, web development and
+                modern technologies.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="contact">
+
+    <div class="contactBox">
+
+        <div class="sectionTitle">
+
+            <small>06 // ESTABLISH CONNECTION</small>
+
+            <h2>LET'S <span>CONNECT</span></h2>
+
+        </div>
+
+        <p style="color:#8290a3;line-height:1.8">
+
+            Have a project idea, collaboration opportunity,
+            coding discussion or just want to say hello?
+            Connect with me.
+
+        </p>
+
+        <div class="socials">
+
+            <a class="social"
+               href="https://github.com/yourusername"
+               target="_blank">
+                GitHub
+            </a>
+
+            <a class="social"
+               href="https://instagram.com/yourusername"
+               target="_blank">
+                Instagram
+            </a>
+
+            <a class="social"
+               href="https://linkedin.com/in/yourusername"
+               target="_blank">
+                LinkedIn
+            </a>
+
+            <a class="social"
+               href="mailto:yourmail@gmail.com">
+                Email
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+    © 2026 HEMENDRA DOBWAL • BUILT WITH HTML, CSS & JAVASCRIPT
+</footer>
+
+
+<button id="aiLauncher">
+    🤖
+</button>
+
+
+<div id="aiPanel">
+
+    <div class="aiHeader">
+
+        <div>
+            <span class="aiTitle">NOVA AI</span>
+            <span class="aiOnline">● ONLINE</span>
+        </div>
+
+        <button class="aiClose" id="aiClose">
+            ×
+        </button>
+
+    </div>
+
+
+    <div id="aiMessages">
+
+        <div class="aiMsg aiBot">
+
+            Hey Hemendra 👋
+
+            I'm Nova.
+
+            Ask me about C, C++, HTML, CSS, JavaScript,
+            Mathematics, Electronics, projects,
+            assignments, debugging or anything else.
+
+            You can also use 🎙️ to talk to me.
+
+        </div>
+
+    </div>
+
+
+    <div class="aiQuick">
+
+        <button onclick="quickAI('Explain C pointers in very simple language')">
+            C Help
+        </button>
+
+        <button onclick="quickAI('Explain C++ OOP with an easy example')">
+            C++ OOP
+        </button>
+
+        <button onclick="quickAI('Explain a difficult mathematics topic like a beginner')">
+            Maths
+        </button>
+
+        <button onclick="quickAI('Give me a good first year CSE project idea')">
+            Project
+        </button>
+
+    </div>
+
+
+    <div class="aiInputArea">
+
+        <div class="aiInputBox">
+
+            <textarea
+                id="aiInput"
+                placeholder="Ask Nova anything..."
+            ></textarea>
+
+            <button class="aiAction" id="aiMic">
+                🎙️
+            </button>
+
+            <button class="aiAction" id="aiSend">
+                ➤
+            </button>
+
+        </div>
+
+        <div class="aiWarning">
+            AI can make mistakes. Don't share passwords or private information.
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+window.addEventListener("load",()=>{
+
+    setTimeout(()=>{
+
+        document.getElementById("loader")
+        .classList.add("hide");
+
+    },2300);
+
+});
+
+
+const canvas =
+document.getElementById("particles");
+
+const ctx =
+canvas.getContext("2d");
+
+let particles = [];
+
+function resizeCanvas(){
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+}
+
+resizeCanvas();
+
+window.addEventListener("resize",resizeCanvas);
+
+
+class Particle{
+
+    constructor(){
+
+        this.x = Math.random()*canvas.width;
+        this.y = Math.random()*canvas.height;
+
+        this.size = Math.random()*2+0.5;
+
+        this.speedX =
+        (Math.random()-.5)*.5;
+
+        this.speedY =
+        (Math.random()-.5)*.5;
+
+    }
+
+    update(){
+
+        this.x += this.speedX;
+        this.y += this.speedY;
+
+        if(this.x<0 || this.x>canvas.width)
+            this.speedX *= -1;
+
+        if(this.y<0 || this.y>canvas.height)
+            this.speedY *= -1;
+
+    }
+
+    draw(){
+
+        ctx.beginPath();
+
+        ctx.arc(
+            this.x,
+            this.y,
+            this.size,
+            0,
+            Math.PI*2
+        );
+
+        ctx.fillStyle="#00f7ff";
+
+        ctx.fill();
+
+    }
+
+}
+
+
+for(let i=0;i<100;i++){
+
+    particles.push(new Particle());
+
+}
+
+
+function animateParticles(){
+
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+    particles.forEach(p=>{
+
+        p.update();
+        p.draw();
+
+    });
+
+    for(let i=0;i<particles.length;i++){
+
+        for(let j=i+1;j<particles.length;j++){
+
+            const dx =
+            particles[i].x-particles[j].x;
+
+            const dy =
+            particles[i].y-particles[j].y;
+
+            const distance =
+            Math.sqrt(dx*dx+dy*dy);
+
+            if(distance<110){
+
+                ctx.beginPath();
+
+                ctx.moveTo(
+                    particles[i].x,
+                    particles[i].y
+                );
+
+                ctx.lineTo(
+                    particles[j].x,
+                    particles[j].y
+                );
+
+                ctx.strokeStyle =
+                "rgba(0,247,255,"+
+                (1-distance/110)*.16+
+                ")";
+
+                ctx.stroke();
+
+            }
+
+        }
+
+    }
+
+    requestAnimationFrame(animateParticles);
+
+}
+
+animateParticles();
+
+
+const cursor =
+document.getElementById("cursor");
+
+const follower =
+document.getElementById("cursorFollower");
+
+document.addEventListener("mousemove",(e)=>{
+
+    cursor.style.left=e.clientX+"px";
+    cursor.style.top=e.clientY+"px";
+
+    follower.style.left=e.clientX+"px";
+    follower.style.top=e.clientY+"px";
+
+});
+
+
+document.addEventListener("click",(e)=>{
+
+    for(let i=0;i<8;i++){
+
+        const particle =
+        document.createElement("div");
+
+        particle.className="clickParticle";
+
+        particle.style.left=e.clientX+"px";
+        particle.style.top=e.clientY+"px";
+
+        particle.style.setProperty(
+            "--x",
+            ((Math.random()-.5)*100)+"px"
+        );
+
+        particle.style.setProperty(
+            "--y",
+            ((Math.random()-.5)*100)+"px"
+        );
+
+        document.body.appendChild(particle);
+
+        setTimeout(()=>{
+            particle.remove();
+        },700);
+
+    }
+
+});
+
+
+const profile =
+document.getElementById("profile");
+
+profile.addEventListener("mousemove",(e)=>{
+
+    const rect =
+    profile.getBoundingClientRect();
+
+    const x =
+    e.clientX-rect.left;
+
+    const y =
+    e.clientY-rect.top;
+
+    const rotateY =
+    (x-rect.width/2)/15;
+
+    const rotateX =
+    -(y-rect.height/2)/15;
+
+    profile.style.transform =
+    `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+
+});
+
+
+profile.addEventListener("mouseleave",()=>{
+
+    profile.style.transform =
+    "rotateX(0) rotateY(0)";
+
+});
+
+
+document.querySelectorAll(".tilt")
+.forEach(card=>{
+
+    card.addEventListener("mousemove",(e)=>{
+
+        const rect =
+        card.getBoundingClientRect();
+
+        const x =
+        e.clientX-rect.left;
+
+        const y =
+        e.clientY-rect.top;
+
+        const rx =
+        -(y-rect.height/2)/25;
+
+        const ry =
+        (x-rect.width/2)/25;
+
+        card.style.transform =
+        `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-5px)`;
+
+    });
+
+
+    card.addEventListener("mouseleave",()=>{
+
+        card.style.transform =
+        "perspective(800px) rotateX(0) rotateY(0)";
+
+    });
+
+});
+
+
+const typing =
+document.getElementById("typing");
+
+const words=[
+    "Future Software Engineer",
+    "CSE Student",
+    "Web Developer",
+    "Problem Solver",
+    "AI Explorer"
+];
+
+let wordIndex=0;
+let charIndex=0;
+let deleting=false;
+
+
+function typeEffect(){
+
+    const word=words[wordIndex];
+
+    if(!deleting){
+
+        typing.textContent =
+        word.substring(0,charIndex++);
+
+        if(charIndex>word.length){
+
+            deleting=true;
+
+            setTimeout(typeEffect,1200);
+
+            return;
+
+        }
+
+    }else{
+
+        typing.textContent =
+        word.substring(0,charIndex--);
+
+        if(charIndex<0){
+
+            deleting=false;
+            wordIndex=(wordIndex+1)%words.length;
+            charIndex=0;
+
+        }
+
+    }
+
+    setTimeout(
+        typeEffect,
+        deleting ? 45 : 85
+    );
+
+}
+
+typeEffect();
+
+
+const observer =
+new IntersectionObserver((entries)=>{
+
+    entries.forEach(entry=>{
+
+        if(entry.isIntersecting){
+
+            entry.target
+            .querySelectorAll(".bar span")
+            .forEach(bar=>{
+
+                bar.style.width =
+                bar.dataset.width;
+
+            });
+
+        }
+
+    });
+
+},{threshold:.3});
+
+
+document.querySelectorAll("#skills")
+.forEach(section=>{
+    observer.observe(section);
+});
+
+
+const menu =
+document.getElementById("menu");
+
+const navLinks =
+document.getElementById("navLinks");
+
+menu.addEventListener("click",()=>{
+
+    navLinks.classList.toggle("open");
+
+});
+
+document.querySelectorAll("nav a")
+.forEach(link=>{
+
+    link.addEventListener("click",()=>{
+
+        navLinks.classList.remove("open");
+
+    });
+
+});
+
+
+const aiLauncher =
+document.getElementById("aiLauncher");
+
+const aiPanel =
+document.getElementById("aiPanel");
+
+const aiClose =
+document.getElementById("aiClose");
+
+const aiInput =
+document.getElementById("aiInput");
+
+const aiSend =
+document.getElementById("aiSend");
+
+const aiMic =
+document.getElementById("aiMic");
+
+const aiMessages =
+document.getElementById("aiMessages");
+
+let aiHistory=[];
+
+
+aiLauncher.addEventListener("click",()=>{
+
+    aiPanel.classList.toggle("active");
+
+    if(aiPanel.classList.contains("active")){
+
+        setTimeout(()=>{
+            aiInput.focus();
+        },200);
+
+    }
+
+});
+
+
+aiClose.addEventListener("click",()=>{
+
+    aiPanel.classList.remove("active");
+
+});
+
+
+function addAIMessage(text,type){
+
+    const div =
+    document.createElement("div");
+
+    div.className =
+    "aiMsg "+
+    (type==="user" ? "aiUser":"aiBot");
+
+    div.textContent=text;
+
+    aiMessages.appendChild(div);
+
+    aiMessages.scrollTop =
+    aiMessages.scrollHeight;
+
+}
+
+
+function showTyping(){
+
+    const div =
+    document.createElement("div");
+
+    div.id="aiTyping";
+
+    div.className="aiTyping";
+
+    div.textContent=
+    "Nova is thinking...";
+
+    aiMessages.appendChild(div);
+
+    aiMessages.scrollTop=
+    aiMessages.scrollHeight;
+
+}
+
+
+function removeTyping(){
+
+    const typing=
+    document.getElementById("aiTyping");
+
+    if(typing){
+        typing.remove();
+    }
+
+}
+
+
+async function sendAIMessage(customMessage){
+
+    const message =
+    customMessage ||
+    aiInput.value.trim();
+
+    if(!message)return;
+
+    aiInput.value="";
+
+    addAIMessage(message,"user");
+
+    aiHistory.push({
+        role:"user",
+        content:message
+    });
+
+    showTyping();
+
+    aiSend.disabled=true;
+
+    try{
+
+        const response =
+        await fetch("/api/chat",{
+
+            method:"POST",
+
+            headers:{
+                "Content-Type":
+                "application/json"
+            },
+
+            body:JSON.stringify({
+                messages:
+                aiHistory.slice(-20)
+            })
+
+        });
+
+
+        const data =
+        await response.json();
+
+        removeTyping();
+
+        if(!response.ok){
+
+            throw new Error(
+                data.error ||
+                "AI request failed"
+            );
+
+        }
+
+
+        const reply =
+        data.reply ||
+        "I couldn't generate a response.";
+
+
+        addAIMessage(
+            reply,
+            "assistant"
+        );
+
+
+        aiHistory.push({
+
+            role:"assistant",
+            content:reply
+
+        });
+
+
+        speakAI(reply);
+
+    }
+    catch(error){
+
+        removeTyping();
+
+        addAIMessage(
+            "⚠️ Nova couldn't connect to the AI server. Check that your server is running and your API key is configured.",
+            "assistant"
+        );
+
+        console.error(error);
+
+    }
+
+    aiSend.disabled=false;
+
+}
+
+
+aiSend.addEventListener(
+    "click",
+    ()=>sendAIMessage()
+);
+
+
+aiInput.addEventListener(
+    "keydown",
+    (event)=>{
+
+        if(
+            event.key==="Enter" &&
+            !event.shiftKey
+        ){
+
+            event.preventDefault();
+
+            sendAIMessage();
+
+        }
+
+    }
+);
+
+
+function quickAI(text){
+
+    if(
+        !aiPanel.classList.contains("active")
+    ){
+
+        aiPanel.classList.add("active");
+
+    }
+
+    sendAIMessage(text);
+
+}
+
+
+function speakAI(text){
+
+    if(!("speechSynthesis" in window)){
+        return;
+    }
+
+    speechSynthesis.cancel();
+
+    const cleanText =
+    text
+    .replace(/```[\s\S]*?```/g,"")
+    .replace(/[*#_]/g,"")
+    .substring(0,3000);
+
+    const voices =
+    speechSynthesis.getVoices();
+
+    const femaleVoice =
+    voices.find(v=>
+        /female|zira|samantha|karen|susan|hazel|aria|jenny|google.*female/i
+        .test(v.name)
+    )
+    ||
+    voices.find(v=>
+        /en-IN|en-US|en-GB/i
+        .test(v.lang)
+    )
+    ||
+    voices[0];
+
+    const utterance =
+    new SpeechSynthesisUtterance(
+        cleanText
+    );
+
+    utterance.voice=femaleVoice;
+
+    utterance.rate=.95;
+
+    utterance.pitch=1.12;
+
+    utterance.volume=1;
+
+    speechSynthesis.speak(
+        utterance
+    );
+
+}
+
+
+const SpeechRecognition =
+window.SpeechRecognition ||
+window.webkitSpeechRecognition;
+
+
+if(SpeechRecognition){
+
+    const recognition =
+    new SpeechRecognition();
+
+    recognition.lang="en-IN";
+
+    recognition.continuous=false;
+
+    recognition.interimResults=false;
+
+
+    aiMic.addEventListener(
+        "click",
+        ()=>{
+
+            recognition.start();
+
+            aiMic.textContent="🔴";
+
+        }
+    );
+
+
+    recognition.onresult =
+    (event)=>{
+
+        const transcript =
+        event.results[0][0]
+        .transcript;
+
+        aiInput.value=transcript;
+
+        aiMic.textContent="🎙️";
+
+        sendAIMessage(
+            transcript
+        );
+
+    };
+
+
+    recognition.onerror =
+    ()=>{
+
+        aiMic.textContent="🎙️";
+
+    };
+
+
+    recognition.onend =
+    ()=>{
+
+        aiMic.textContent="🎙️";
+
+    };
+
+}
+else{
+
+    aiMic.addEventListener(
+        "click",
+        ()=>{
+
+            alert(
+                "Voice input is not supported here. Use Google Chrome."
+            );
+
+        }
+    );
+
+}
+
+</script>
+
+</body>
+</html>
